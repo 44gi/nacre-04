@@ -24,12 +24,14 @@
     .details{width:100%;max-width:min(100%,max(720px,calc((100svh - 215px)*1.77778)));margin:20px auto 0}.meta{display:flex;align-items:center;justify-content:space-between;gap:20px}.channel{gap:10px;font-size:13px;font-weight:600}.channel i{width:27px;height:27px;border:1px solid #797c74;display:grid;place-items:center;border-radius:50%;font:normal 11px ui-monospace,monospace;color:#d7d9ca;background:#20231f}.code{font:500 11px ui-monospace,monospace;letter-spacing:.1em;color:var(--soft);padding-left:10px;border-left:1px solid var(--line)}
     h1{margin:0 0 15px;font-size:clamp(21px,2.4vw,36px);letter-spacing:-.045em;font-weight:680;line-height:1.16}.guide{border-top:1px solid var(--line);margin:18px 0 0}.guide summary{list-style:none;gap:8px;width:max-content;cursor:pointer;min-height:42px;font-size:13px;color:#b6b6ae}.guide summary::-webkit-details-marker{display:none}.guide summary:after{content:"+";color:#84847c}.guide[open] summary:after{content:"−"}.guide dl{display:grid;grid-template-columns:max-content 1fr max-content 1fr;gap:11px 14px;margin:5px 0 22px;font-size:13px;color:#c8c8c2}.guide dt{font:600 12px ui-monospace,monospace;color:#f0eee8}.guide dd{margin:0}
     @media(max-width:600px){header{height:53px}.brand{font-size:21px}.network{width:30px;height:27px}.network b{font-size:22px}main{width:100%;margin-top:12px}.player{border-radius:0;border-left:0;border-right:0}.details{padding:0 16px;margin-top:16px}.code{font-size:10px}.guide dl{grid-template-columns:max-content 1fr}h1{margin-bottom:12px}}
+    .station{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,25vw,350px);align-items:start;gap:20px}.station .player,.station .details{max-width:none}.chat{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#111}.chat h2{font-size:16px;margin:0;padding:15px 18px;border-bottom:1px solid var(--line)}.chat iframe{border:0;width:100%;height:clamp(295px,31vw,530px);display:block;color-scheme:dark}.chat a{color:#ddd}.chat footer{padding:8px 14px;font-size:12px}
+    @media(max-width:850px){.station{grid-template-columns:1fr}.chat{margin:0 12px}.chat iframe{height:320px}}
     @media(prefers-reduced-motion:no-preference){.start{transition:transform .13s,background .13s}}
   </style>
 </head>
 <body>
   <header><div class="brand"><span class="network" aria-hidden="true"><b>N</b></span>NacreTube</div><div class="live"><i></i>LIVE CAMERA</div></header>
-  <main>
+  <main class="station"><div>
     <div class="player" id="player">
       <canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="NACRE-04 live camera"></canvas>
       <div class="cover" id="cover">
@@ -42,11 +44,17 @@
       <h1>Live from the Salt Basin Waterhole</h1>
       <div class="meta"><div class="channel"><i aria-hidden="true">04</i>Offworld Ecology Station <span class="code">NACRE-04</span></div></div>
       <details class="guide"><summary>Camera controls</summary><dl>
-        <dt>Drag / WASD</dt><dd>Pan the camera</dd><dt>Space</dt><dd>Play or pause</dd>
-        <dt>Click / Enter</dt><dd>Send a burst of air</dd><dt>P</dt><dd>Save a photo</dd>
-        <dt>H</dt><dd>Call crew</dd><dt>T / L</dt><dd>Toggle tracking / time-lapse</dd>
+        <dt>Drag / WASD</dt><dd>Pan the camera</dd><dt>Space</dt><dd>Pause or return to live</dd>
+        <dt>P</dt><dd>Save a photo</dd>
+        <dt>T</dt><dd>Toggle tracking</dd>
       </dl></details>
     </section>
+  </div>
+  <aside class="chat" aria-labelledby="chat-title">
+    <h2 id="chat-title">Live chat</h2>
+    <iframe title="Salt Basin live chat" loading="lazy" referrerpolicy="no-referrer" src="https://embed.tlk.io/nacre04-salt-basin?theme=theme--night"></iframe>
+    <footer><a href="https://tlk.io/nacre04-salt-basin" target="_blank" rel="noopener noreferrer">Open chat in a new tab ↗</a></footer>
+  </aside>
   </main>
   <script>
     const canvas=document.getElementById('unity-canvas'), cover=document.getElementById('cover');
@@ -64,15 +72,27 @@
     document.addEventListener('keydown',e=>{if(!cover.hidden && !retry.hidden)return;if(!cover.hidden && e.code==='Space' && !e.repeat && (e.target===document.body || e.target===start || e.target===canvas)){e.preventDefault();play();}});
     function failed(reason){cover.hidden=false;start.hidden=true;progress.hidden=true;message.textContent='Unable to connect to the live feed.';retry.hidden=false;console.error(reason);}
     retry.addEventListener('click',()=>location.reload());
-    const loader=document.createElement('script');loader.src='Build/ca851c50a378cc061735773cce5385de.loader.js';loader.onerror=failed;
+    const loader=document.createElement('script');loader.src='Build/644c577e7e2508cdbebcf0e9f85a3614.loader.js';loader.onerror=failed;
     loader.onload=()=>{
-      const config={dataUrl:'Build/a0ff3639730e77b44cad6cf80aad1376.data.unityweb',frameworkUrl:'Build/031b4c0685dc6186448b30f7782bc4d3.framework.js.unityweb',codeUrl:'Build/9d53b6230f71a182ee2d2d32a1672386.wasm.unityweb',
+      const config={dataUrl:'Build/cb99e861534f421ed690168c7ef870b5.data.unityweb',frameworkUrl:'Build/f03851d1889fc3979782ecf9c8318154.framework.js.unityweb',codeUrl:'Build/3130e5c51e74935fce20d485f6996afb.wasm.unityweb',
         streamingAssetsUrl:new URL('StreamingAssets',document.baseURI).href,companyName:"Nacre Field Station",productName:"NACRE-04 Station 2.7.23",productVersion:"2.7.23",
         devicePixelRatio:Math.min(2,1920/Math.max(1,canvas.clientWidth),window.devicePixelRatio||1)};
       createUnityInstance(canvas,config,value=>{progress.value=value;}).then(player=>{
         instance=player;showCamera();
       }).catch(failed);
     };
+    // GitHub Pages supplies UTC in its HTTP Date header. Use monotonic time between samples.
+    async function syncClock(){
+      const before=performance.now();
+      const url=new URL(location.href);url.searchParams.set('station-time',Date.now());
+      const response=await fetch(url,{method:'HEAD',cache:'no-store'});
+      const utc=Date.parse(response.headers.get('Date'));
+      if(response.ok && Number.isFinite(utc)){
+        const midpoint=performance.timeOrigin+(before+performance.now())/2;
+        window.nacreClockOffset=utc+500-midpoint;
+      }
+    }
+    syncClock().catch(()=>{});
     document.head.appendChild(loader);
   </script>
 </body></html>
