@@ -27,11 +27,17 @@
     .station{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,25vw,350px);align-items:start;gap:20px}.station .player,.station .details{max-width:none}.chat{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#111}.chat h2{font-size:16px;margin:0;padding:15px 18px;border-bottom:1px solid var(--line)}.chat iframe{border:0;width:100%;height:clamp(295px,31vw,530px);display:block;color-scheme:dark}.chat a{color:#ddd}.chat footer{padding:8px 14px;font-size:12px}
     @media(max-width:850px){.station{grid-template-columns:1fr}.chat{margin:0 12px}.chat iframe{height:320px}}
     @media(prefers-reduced-motion:no-preference){.start{transition:transform .13s,background .13s}}
+    .station{grid-template-areas:"video chat" "info .";grid-template-rows:auto auto;row-gap:0}
+    .station .player{grid-area:video}.station .details{grid-area:info}
+    .chat{grid-area:chat;align-self:stretch;position:relative;min-height:0;background:#111110;display:flex;flex-direction:column}
+    .chat iframe{flex:1;min-height:0;height:0;background:#111110}
+    .chat footer{border-top:1px solid var(--line)}.chat footer a{color:var(--soft)}
+    @media(max-width:850px){.station{grid-template-areas:"video" "info" "chat"}.chat{height:auto;aspect-ratio:16/9;min-height:210px;margin-top:16px}.chat iframe{height:0}}
   </style>
 </head>
 <body>
   <header><div class="brand"><span class="network" aria-hidden="true"><b>N</b></span>NacreTube</div><div class="live"><i></i>LIVE CAMERA</div></header>
-  <main class="station"><div>
+  <main class="station">
     <div class="player" id="player">
       <canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="NACRE-04 live camera"></canvas>
       <div class="cover" id="cover">
@@ -44,15 +50,14 @@
       <h1>Live from the Salt Basin Waterhole</h1>
       <div class="meta"><div class="channel"><i aria-hidden="true">04</i>Offworld Ecology Station <span class="code">NACRE-04</span></div></div>
       <details class="guide"><summary>Camera controls</summary><dl>
-        <dt>Drag / WASD</dt><dd>Pan the camera</dd><dt>Space</dt><dd>Pause or return to live</dd>
+        <dt>Space</dt><dd>Pause or return to live</dd>
         <dt>P</dt><dd>Save a photo</dd>
         <dt>T</dt><dd>Toggle tracking</dd>
       </dl></details>
     </section>
-  </div>
   <aside class="chat" aria-labelledby="chat-title">
     <h2 id="chat-title">Live chat</h2>
-    <iframe title="Salt Basin live chat" loading="lazy" referrerpolicy="no-referrer" src="https://embed.tlk.io/nacre04-salt-basin?theme=theme--night"></iframe>
+    <iframe title="Salt Basin live chat" loading="lazy" referrerpolicy="no-referrer" src="https://embed.tlk.io/nacre04-salt-basin?theme=theme--night&amp;custom_css_path=https%3A%2F%2F44gi.github.io%2Fnacre-04%2Fstation-chat.css"></iframe>
     <footer><a href="https://tlk.io/nacre04-salt-basin" target="_blank" rel="noopener noreferrer">Open chat in a new tab ↗</a></footer>
   </aside>
   </main>
@@ -72,10 +77,10 @@
     document.addEventListener('keydown',e=>{if(!cover.hidden && !retry.hidden)return;if(!cover.hidden && e.code==='Space' && !e.repeat && (e.target===document.body || e.target===start || e.target===canvas)){e.preventDefault();play();}});
     function failed(reason){cover.hidden=false;start.hidden=true;progress.hidden=true;message.textContent='Unable to connect to the live feed.';retry.hidden=false;console.error(reason);}
     retry.addEventListener('click',()=>location.reload());
-    const loader=document.createElement('script');loader.src='Build/644c577e7e2508cdbebcf0e9f85a3614.loader.js';loader.onerror=failed;
+    const loader=document.createElement('script');loader.src='Build/a59ffdd15bcb16e326d4e1fe170a0fda.loader.js';loader.onerror=failed;
     loader.onload=()=>{
-      const config={dataUrl:'Build/cb99e861534f421ed690168c7ef870b5.data.unityweb',frameworkUrl:'Build/f03851d1889fc3979782ecf9c8318154.framework.js.unityweb',codeUrl:'Build/3130e5c51e74935fce20d485f6996afb.wasm.unityweb',
-        streamingAssetsUrl:new URL('StreamingAssets',document.baseURI).href,companyName:"Nacre Field Station",productName:"NACRE-04 Station 2.7.23",productVersion:"2.7.23",
+      const config={keyboardListeningElement:canvas,dataUrl:'Build/7552e70ca1e9f487fddb80b1158b62c5.data.unityweb',frameworkUrl:'Build/f03851d1889fc3979782ecf9c8318154.framework.js.unityweb',codeUrl:'Build/7e95f2f27144f6ace9eb79588a657b0c.wasm.unityweb',
+        streamingAssetsUrl:new URL('StreamingAssets',document.baseURI).href,companyName:"Nacre Field Station",productName:"NACRE-04 Station 2.7.24",productVersion:"2.7.24",
         devicePixelRatio:Math.min(2,1920/Math.max(1,canvas.clientWidth),window.devicePixelRatio||1)};
       createUnityInstance(canvas,config,value=>{progress.value=value;}).then(player=>{
         instance=player;showCamera();
