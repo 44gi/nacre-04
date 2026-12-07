@@ -44,7 +44,7 @@
       <details class="guide"><summary>Camera controls</summary><dl>
         <dt>Drag / WASD</dt><dd>Pan the camera</dd><dt>Space</dt><dd>Play or pause</dd>
         <dt>Click / Enter</dt><dd>Send a burst of air</dd><dt>P</dt><dd>Save a photo</dd>
-        <dt>H</dt><dd>Call an astronaut</dd><dt>T / L</dt><dd>Toggle tracking / time-lapse</dd>
+        <dt>H</dt><dd>Call crew</dd><dt>T / L</dt><dd>Toggle tracking / time-lapse</dd>
       </dl></details>
     </section>
   </main>
@@ -64,10 +64,10 @@
     document.addEventListener('keydown',e=>{if(!cover.hidden && !retry.hidden)return;if(!cover.hidden && e.code==='Space' && !e.repeat && (e.target===document.body || e.target===start || e.target===canvas)){e.preventDefault();play();}});
     function failed(reason){cover.hidden=false;start.hidden=true;progress.hidden=true;message.textContent='Unable to connect to the live feed.';retry.hidden=false;console.error(reason);}
     retry.addEventListener('click',()=>location.reload());
-    const loader=document.createElement('script');loader.src='Build/0065d83af2e26f53d4e855f05cc8818d.loader.js';loader.onerror=failed;
+    const loader=document.createElement('script');loader.src='Build/ca851c50a378cc061735773cce5385de.loader.js';loader.onerror=failed;
     loader.onload=()=>{
-      const config={dataUrl:'Build/c915377527c41b909798da2c4ef2c013.data.unityweb',frameworkUrl:'Build/031b4c0685dc6186448b30f7782bc4d3.framework.js.unityweb',codeUrl:'Build/d2b810d1b0f926dcf399ec5b66887b95.wasm.unityweb',
-        streamingAssetsUrl:new URL('StreamingAssets',document.baseURI).href,companyName:"Nacre Field Station",productName:"NACRE-04 Station 2.7.22",productVersion:"2.7.22",
+      const config={dataUrl:'Build/a0ff3639730e77b44cad6cf80aad1376.data.unityweb',frameworkUrl:'Build/031b4c0685dc6186448b30f7782bc4d3.framework.js.unityweb',codeUrl:'Build/9d53b6230f71a182ee2d2d32a1672386.wasm.unityweb',
+        streamingAssetsUrl:new URL('StreamingAssets',document.baseURI).href,companyName:"Nacre Field Station",productName:"NACRE-04 Station 2.7.23",productVersion:"2.7.23",
         devicePixelRatio:Math.min(2,1920/Math.max(1,canvas.clientWidth),window.devicePixelRatio||1)};
       createUnityInstance(canvas,config,value=>{progress.value=value;}).then(player=>{
         instance=player;showCamera();
