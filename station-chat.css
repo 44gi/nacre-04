@@ -1,0 +1,5 @@
+html, body, #container, #chat, #chat-wrapper, #messages { background-color:#111110 !important; color:#eeede8 !important; }
+#header, #footer, .footer-wrapper, #join, .popup-box { background-color:#191918 !important; color:#eeede8 !important; border-color:#30302e !important; }
+#participant_nickname, #message_body { color:#eeede8 !important; background:#242423 !important; border-color:#454541 !important; }
+.post-name, .post-reply, .join-hl { color:#f0b3a9 !important; }
+.join-hint, .post-time { color:#aaa9a3 !important; }
