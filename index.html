@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="異星の塩盆地に設置された定点カメラ。水場を訪れる151種を、風の音とともに観察する。">
+  <title>NACRE-04 ｜ NacreTube</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect fill='%23ff5c4b' width='36' height='36' rx='10'/%3E%3Cpath d='m7 25 5-14 6 12 6-13h5l-6 16h-4l-6-11-3 10z' fill='%23101010'/%3E%3C/svg%3E">
+  <link rel="preload" href="waterhole.webp" as="image" fetchpriority="high">
+  <link rel="preload" as="fetch" crossorigin href="StreamingAssets/fauna/2.7.22/152.nfp">
+  <link rel="preload" as="fetch" crossorigin href="StreamingAssets/fauna/2.7.22/153.nfp">
+  <link rel="preload" as="fetch" crossorigin href="StreamingAssets/fauna/2.7.22/154.nfp">
+  <style>
+    :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans",sans-serif;color:#f4f2ed;background:#080808;--line:#30302e;--soft:#a4a49e;--signal:#ff6553}
+    *{box-sizing:border-box}body{margin:0;min-height:100svh}button,summary{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,summary:focus-visible{outline:2px solid #ffc492;outline-offset:5px}button:disabled{cursor:progress}
+    header{height:65px;border-bottom:1px solid #222;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,70px);gap:15px}
+    .brand,.channel,.guide summary,.live{display:flex;align-items:center}.brand{gap:9px;font-size:24px;font-weight:790;letter-spacing:-1.5px}.network{display:inline-grid;place-items:center;width:36px;height:32px;border-radius:10px 3px 10px 3px;background:var(--signal);color:#111}.network b{transform:skewX(-12deg);font:900 26px/.9 Arial,sans-serif}.live{gap:7px;font:700 11px/1 ui-monospace,monospace;letter-spacing:.12em;color:#f0c2b9}.live i{width:7px;height:7px;border-radius:100%;background:var(--signal)}
+    main{width:min(calc(100% - 2*clamp(18px,4vw,70px)),1400px);margin:clamp(16px,3vh,30px) auto 50px}
+    .player{isolation:isolate;position:relative;width:100%;max-width:min(100%,max(720px,calc((100svh - 215px)*1.77778)));margin:auto;background:#030303;aspect-ratio:16/9;border:1px solid #242421;border-radius:10px;overflow:hidden}
+    canvas,.cover,.cover img{position:absolute;inset:0;width:100%;height:100%;display:block}.cover{z-index:1;display:grid;place-items:center}.cover img{object-fit:cover;z-index:-1}.cover[hidden],[hidden]{display:none!important}canvas{outline:none;touch-action:none;background:#171613}
+    .start{width:clamp(50px,7.4%,104px);aspect-ratio:1;border:0;border-radius:50%;background:#df181b;box-shadow:0 2px 13px #0003;position:relative}.start:before{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(40% 33%,70% 50%,40% 67%)}.start:not(:disabled):hover{background:#ef2427;transform:scale(1.045)}
+    .load{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 12px;background:linear-gradient(transparent,#0b0806aa);font-size:11px;color:#fff;text-shadow:0 1px 2px #0009}.load progress{position:absolute;bottom:0;left:0;width:100%;height:3px;appearance:none;border:0;background:#ffffff39}.load progress::-webkit-progress-bar{background:#ffffff39}.load progress::-webkit-progress-value{background:var(--signal)}.load progress::-moz-progress-bar{background:var(--signal)}#retry{border:1px solid #777;border-radius:5px;background:#171717;color:white;padding:5px 12px;margin-left:10px}
+    .details{width:100%;max-width:min(100%,max(720px,calc((100svh - 215px)*1.77778)));margin:20px auto 0}.meta{display:flex;align-items:center;justify-content:space-between;gap:20px}.channel{gap:10px;font-size:13px;font-weight:600}.channel i{width:27px;height:27px;border:1px solid #797c74;display:grid;place-items:center;border-radius:50%;font:normal 11px ui-monospace,monospace;color:#d7d9ca;background:#20231f}.code{font:500 11px ui-monospace,monospace;letter-spacing:.1em;color:var(--soft);padding-left:10px;border-left:1px solid var(--line)}
+    h1{margin:0 0 15px;font-size:clamp(21px,2.4vw,36px);letter-spacing:-.045em;font-weight:680;line-height:1.16}.guide{border-top:1px solid var(--line);margin:18px 0 0}.guide summary{list-style:none;gap:8px;width:max-content;cursor:pointer;min-height:42px;font-size:13px;color:#b6b6ae}.guide summary::-webkit-details-marker{display:none}.guide summary:after{content:"＋";color:#84847c}.guide[open] summary:after{content:"−"}.guide dl{display:grid;grid-template-columns:max-content 1fr max-content 1fr;gap:11px 14px;margin:5px 0 22px;font-size:13px;color:#c8c8c2}.guide dt{font:600 12px ui-monospace,monospace;color:#f0eee8}.guide dd{margin:0}
+    @media(max-width:600px){header{height:53px}.brand{font-size:21px}.network{width:30px;height:27px}.network b{font-size:22px}main{width:100%;margin-top:12px}.player{border-radius:0;border-left:0;border-right:0}.details{padding:0 16px;margin-top:16px}.code{font-size:10px}.guide dl{grid-template-columns:max-content 1fr}h1{margin-bottom:12px}}
+    @media(prefers-reduced-motion:no-preference){.start{transition:transform .13s,background .13s}}
+  </style>
+</head>
+<body>
+  <header><div class="brand"><span class="network" aria-hidden="true"><b>N</b></span>NacreTube</div><div class="live"><i></i>LIVE CAMERA</div></header>
+  <main>
+    <div class="player" id="player">
+      <canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="NACRE-04 ライブカメラ"></canvas>
+      <div class="cover" id="cover">
+        <img src="waterhole.webp" fetchpriority="high" width="960" height="540" alt="">
+        <button class="start" id="start" type="button" aria-label="観察を始める"></button>
+        <div class="load"><span id="message" role="status">映像を読み込み中…</span><button id="retry" type="button" hidden>再試行</button><progress id="progress" max="1" value="0" aria-label="読み込み状況"></progress></div>
+      </div>
+    </div>
+    <section class="details" aria-label="配信情報">
+      <h1>塩盆地の水場を定点観測</h1>
+      <div class="meta"><div class="channel"><i aria-hidden="true">04</i>異星生態観測局 <span class="code">NACRE-04</span></div></div>
+      <details class="guide"><summary>カメラの操作</summary><dl>
+        <dt>ドラッグ / WASD</dt><dd>カメラを動かす</dd><dt>Space</dt><dd>再生・一時停止</dd>
+        <dt>クリック / Enter</dt><dd>空気を吹く</dd><dt>P</dt><dd>写真を保存</dd>
+        <dt>H</dt><dd>宇宙飛行士を呼ぶ</dd><dt>T / L</dt><dd>追跡 / タイムラプス</dd>
+      </dl></details>
+    </section>
+  </main>
+  <script>
+    const canvas=document.getElementById('unity-canvas'), cover=document.getElementById('cover');
+    const start=document.getElementById('start'), progress=document.getElementById('progress');
+    const message=document.getElementById('message'), retry=document.getElementById('retry');
+    let wantsPlay=false, instance=null, cameraReady=false;
+    function showCamera(){
+      if(!instance || !cameraReady)return;
+      if(wantsPlay)instance.SendMessage('CAM 01 - Fixed wide shot','StartObservation');
+      cover.hidden=true;if(wantsPlay || document.activeElement===document.body)canvas.focus({preventScroll:true});
+    }
+    document.addEventListener('nacre-camera-ready',()=>{cameraReady=true;showCamera();});
+    function play(){wantsPlay=true;start.disabled=true;message.textContent='接続後に再生します…';if(instance)instance.SendMessage('CAM 01 - Fixed wide shot','StartObservation');}
+    start.addEventListener('click',play);
+    document.addEventListener('keydown',e=>{if(!cover.hidden && !retry.hidden)return;if(!cover.hidden && e.code==='Space' && !e.repeat && (e.target===document.body || e.target===start || e.target===canvas)){e.preventDefault();play();}});
+    function failed(reason){cover.hidden=false;start.hidden=true;progress.hidden=true;message.textContent='映像に接続できませんでした。';retry.hidden=false;console.error(reason);}
+    retry.addEventListener('click',()=>location.reload());
+    const loader=document.createElement('script');loader.src='Build/0065d83af2e26f53d4e855f05cc8818d.loader.js';loader.onerror=failed;
+    loader.onload=()=>{
+      const config={dataUrl:'Build/c915377527c41b909798da2c4ef2c013.data.unityweb',frameworkUrl:'Build/031b4c0685dc6186448b30f7782bc4d3.framework.js.unityweb',codeUrl:'Build/d2b810d1b0f926dcf399ec5b66887b95.wasm.unityweb',
+        streamingAssetsUrl:new URL('StreamingAssets',document.baseURI).href,companyName:"Nacre Field Station",productName:"NACRE-04 Station 2.7.22",productVersion:"2.7.22",
+        devicePixelRatio:Math.min(2,1920/Math.max(1,canvas.clientWidth),window.devicePixelRatio||1)};
+      createUnityInstance(canvas,config,value=>{progress.value=value;}).then(player=>{
+        instance=player;showCamera();
+      }).catch(failed);
+    };
+    document.head.appendChild(loader);
+  </script>
+</body></html>
