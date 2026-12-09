@@ -18,7 +18,7 @@
     .brand,.channel,.guide summary,.live{display:flex;align-items:center}.brand{gap:9px;font-size:24px;font-weight:790;letter-spacing:-1.5px}.network{display:inline-grid;place-items:center;width:36px;height:32px;border-radius:10px 3px 10px 3px;background:var(--signal);color:#111}.network b{transform:skewX(-12deg);font:900 26px/.9 Arial,sans-serif}.live{gap:7px;font:700 11px/1 ui-monospace,monospace;letter-spacing:.12em;color:#f0c2b9}.live i{width:7px;height:7px;border-radius:100%;background:var(--signal)}
     main{width:min(calc(100% - 2*clamp(18px,4vw,70px)),1400px);margin:clamp(16px,3vh,30px) auto 50px}
     .player{isolation:isolate;position:relative;width:100%;max-width:min(100%,max(720px,calc((100svh - 215px)*1.77778)));margin:auto;background:#030303;aspect-ratio:16/9;border:1px solid #242421;border-radius:10px;overflow:hidden}
-    canvas,.cover,.cover img{position:absolute;inset:0;width:100%;height:100%;display:block}.cover{z-index:1;display:grid;place-items:center}.cover img{object-fit:cover;z-index:-1}.cover[hidden],[hidden]{display:none!important}canvas{outline:none;touch-action:none;background:#171613}
+    canvas,.cover,.cover img{position:absolute;inset:0;width:100%;height:100%;display:block}.cover{z-index:1;display:grid;place-items:center}.cover img{object-fit:cover;z-index:-1}.cover[hidden],[hidden]{display:none!important}canvas{outline:none;touch-action:pan-y;background:#171613}
     .start{width:clamp(50px,7.4%,104px);aspect-ratio:1;border:0;border-radius:50%;background:#df181b;box-shadow:0 2px 13px #0003;position:relative}.start:before{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(40% 33%,70% 50%,40% 67%)}.start:not(:disabled):hover{background:#ef2427;transform:scale(1.045)}
     .load{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 12px;background:linear-gradient(transparent,#0b0806aa);font-size:11px;color:#fff;text-shadow:0 1px 2px #0009}.load progress{position:absolute;bottom:0;left:0;width:100%;height:3px;appearance:none;border:0;background:#ffffff39}.load progress::-webkit-progress-bar{background:#ffffff39}.load progress::-webkit-progress-value{background:var(--signal)}.load progress::-moz-progress-bar{background:var(--signal)}#retry{border:1px solid #777;border-radius:5px;background:#171717;color:white;padding:5px 12px;margin-left:10px}
     .details{width:100%;max-width:min(100%,max(720px,calc((100svh - 215px)*1.77778)));margin:20px auto 0}.meta{display:flex;align-items:center;justify-content:space-between;gap:20px}.channel{gap:10px;font-size:13px;font-weight:600}.channel i{width:27px;height:27px;border:1px solid #797c74;display:grid;place-items:center;border-radius:50%;font:normal 11px ui-monospace,monospace;color:#d7d9ca;background:#20231f}.code{font:500 11px ui-monospace,monospace;letter-spacing:.1em;color:var(--soft);padding-left:10px;border-left:1px solid var(--line)}
@@ -32,7 +32,7 @@
     .chat{grid-area:chat;align-self:stretch;position:relative;min-height:0;background:#111110;display:flex;flex-direction:column}
     .chat iframe{flex:1;min-height:0;height:0;background:#111110}
     .chat footer{border-top:1px solid var(--line)}.chat footer a{color:var(--soft)}
-    @media(max-width:850px){.station{grid-template-areas:"video" "info" "chat"}.chat{height:auto;aspect-ratio:16/9;min-height:210px;margin-top:16px}.chat iframe{height:0}}
+    @media(max-width:850px){.station{grid-template-areas:"video" "info" "chat"}.chat{height:clamp(520px,80svh,620px);margin-top:16px}}
   </style>
 </head>
 <body>
@@ -74,12 +74,44 @@
     document.addEventListener('nacre-camera-ready',()=>{cameraReady=true;showCamera();});
     function play(){wantsPlay=true;start.disabled=true;message.textContent='Playback will start when the feed is ready.';if(instance)instance.SendMessage('CAM 01 - Fixed wide shot','StartObservation');}
     start.addEventListener('click',play);
+
+    // Unity's mouse hover never fires for a stationary finger. Route a completed
+    // tap directly to the station, leaving vertical swipes to the page.
+    let touchStart=null;
+    canvas.addEventListener('touchstart',event=>{
+      event.stopImmediatePropagation();
+      touchStart=event.touches.length===1 ? event.touches[0] : null;
+    },{capture:true,passive:true});
+    canvas.addEventListener('touchmove',event=>{
+      event.stopImmediatePropagation();
+      const touch=event.touches[0];
+      if(event.touches.length!==1 || !touchStart ||
+         Math.hypot(touch.clientX-touchStart.clientX,touch.clientY-touchStart.clientY)>10)touchStart=null;
+    },{capture:true,passive:true});
+    canvas.addEventListener('touchcancel',event=>{
+      event.stopImmediatePropagation();
+      touchStart=null;
+    },{capture:true,passive:true});
+    canvas.addEventListener('touchend',event=>{
+      event.stopImmediatePropagation();
+      const start=touchStart;
+      touchStart=null;
+      const touch=event.changedTouches[0];
+      if(!instance || !cameraReady || !start || !touch || touch.identifier!==start.identifier ||
+         Math.hypot(touch.clientX-start.clientX,touch.clientY-start.clientY)>10)return;
+      const rect=canvas.getBoundingClientRect();
+      const x=(touch.clientX-rect.left)/rect.width, y=(touch.clientY-rect.top)/rect.height;
+      if(x<0 || x>=1 || y<0 || y>=1)return;
+      event.preventDefault(); // Suppress the compatibility mouse click.
+      canvas.focus({preventScroll:true});
+      instance.SendMessage('CAM 01 - Fixed wide shot','TapObservation',x+','+y);
+    },{capture:true,passive:false});
     document.addEventListener('keydown',e=>{if(!cover.hidden && !retry.hidden)return;if(!cover.hidden && e.code==='Space' && !e.repeat && (e.target===document.body || e.target===start || e.target===canvas)){e.preventDefault();play();}});
     function failed(reason){cover.hidden=false;start.hidden=true;progress.hidden=true;message.textContent='Unable to connect to the live feed.';retry.hidden=false;console.error(reason);}
     retry.addEventListener('click',()=>location.reload());
-    const loader=document.createElement('script');loader.src='Build/36b58b58fd2d437ebe98b5054ba070be.loader.js';loader.onerror=failed;
+    const loader=document.createElement('script');loader.src='Build/4dac77df6ab2c81e36fce6b651e23b82.loader.js';loader.onerror=failed;
     loader.onload=()=>{
-      const config={keyboardListeningElement:canvas,dataUrl:'Build/3a01eeff3c2a1300d7cd28cf30a3970f.data.unityweb',frameworkUrl:'Build/f03851d1889fc3979782ecf9c8318154.framework.js.unityweb',codeUrl:'Build/d05cb5ab32fd0ccae4a9d7b0c97eef02.wasm.unityweb',
+      const config={keyboardListeningElement:canvas,dataUrl:'Build/0f88eacc9390e4cca4bf48729ea35a73.data.unityweb',frameworkUrl:'Build/f03851d1889fc3979782ecf9c8318154.framework.js.unityweb',codeUrl:'Build/e7fe8f955f6a563898c5e03e79910a9b.wasm.unityweb',
         streamingAssetsUrl:new URL('StreamingAssets',document.baseURI).href,companyName:"Nacre Field Station",productName:"NACRE-04 Station 2.7.30",productVersion:"2.7.30",
         devicePixelRatio:Math.min(2,1920/Math.max(1,canvas.clientWidth),window.devicePixelRatio||1)};
       createUnityInstance(canvas,config,value=>{progress.value=value;}).then(player=>{
