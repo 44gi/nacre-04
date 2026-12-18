@@ -118,10 +118,10 @@
     document.addEventListener('keydown',e=>{if(!cover.hidden && !retry.hidden)return;if(!cover.hidden && e.code==='Space' && !e.repeat && (e.target===document.body || e.target===start || e.target===canvas)){e.preventDefault();play();}});
     function failed(reason){cover.hidden=false;start.hidden=true;progress.hidden=true;message.textContent='Unable to connect to the live feed.';retry.hidden=false;console.error(reason);}
     retry.addEventListener('click',()=>location.reload());
-    const loader=document.createElement('script');loader.src='Build/974bf523011a1af64df86ba1d5f2bb7c.loader.js';loader.onerror=failed;
+    const loader=document.createElement('script');loader.src='Build/bb6397aa98af71986e998e082a87de7e.loader.js';loader.onerror=failed;
     loader.onload=()=>{
-      const config={keyboardListeningElement:canvas,dataUrl:'Build/c39470bad5303039875f34560be348db.data.unityweb',frameworkUrl:'Build/f03851d1889fc3979782ecf9c8318154.framework.js.unityweb',codeUrl:'Build/4dcaaa57b2a69977964e6de5159fd930.wasm.unityweb',
-        streamingAssetsUrl:new URL('StreamingAssets',document.baseURI).href,companyName:"Nacre Field Station",productName:"NACRE-04 Station 2.7.35",productVersion:"2.7.35",
+      const config={keyboardListeningElement:canvas,dataUrl:'Build/8476a9343638a41b848ad0dd7247b624.data.unityweb',frameworkUrl:'Build/f03851d1889fc3979782ecf9c8318154.framework.js.unityweb',codeUrl:'Build/704f21093cdb3a682d71d3583e4cb639.wasm.unityweb',
+        streamingAssetsUrl:new URL('StreamingAssets',document.baseURI).href,companyName:"Nacre Field Station",productName:"NACRE-04 Station 2.7.36",productVersion:"2.7.36",
         devicePixelRatio:Math.min(2,1920/Math.max(1,canvas.clientWidth),window.devicePixelRatio||1)};
       createUnityInstance(canvas,config,value=>{progress.value=value;}).then(player=>{
         instance=player;showCamera();
